@@ -64,6 +64,13 @@ def main():
                 assert "No matching CA registration" in page.locator("#matches").inner_text()
                 assert page.get_by_role("link", name="Check observed BGP routing").get_attribute("href").endswith("q=192.0.2.1")
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/area-code-history/")
+                page.locator("#filter").fill("778 2007")
+                assert page.locator("tbody tr:visible").count() == 1
+                assert "Boundary extension" in page.locator("tbody tr:visible").inner_text()
+                page.get_by_role("link", name="Atlantic Canada area code history").click()
+                assert "1955" in page.locator("tbody").inner_text()
+                assert "British Columbia" not in page.locator("tbody").inner_text()
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: project subpath, source data, filtering and mobile layout")

@@ -29,3 +29,5 @@ footer{border-top:1px solid var(--line);padding:1rem 0 2rem} .skip{position:abso
 @media(max-width:600px){header,main,footer{width:92%}label{max-width:100%}form,.controls{gap:.55rem .8rem}input[type=search]{width:100%}.search{flex:1 1 100%}h1{font-size:3.55rem}}
 
 .examples {display:flex;flex-wrap:wrap;gap:.5rem}.hero .meta {font-size:.86rem}
+
+#filter-tools[hidden]{display:none}

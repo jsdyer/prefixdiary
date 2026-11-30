@@ -34,6 +34,18 @@ class BuildTests(unittest.TestCase):
         self.assertFalse((self.root / "dist/private.txt").exists())
         self.assertTrue((self.root / "dist/.nojekyll").exists())
 
+    def test_historical_pages_keep_the_two_778_events_and_exclude_proposals(self):
+        build(self.root)
+        base = self.root / "dist" / "area-code-history"
+        bc = (base / "british-columbia/index.html").read_text()
+        atlantic = (base / "atlantic-canada/index.html").read_text()
+        self.assertEqual(bc.count("<strong>778</strong>"), 2)
+        self.assertIn("November 2001", bc)
+        self.assertIn("July 2007", bc)
+        self.assertIn("February 2024", atlantic)
+        self.assertNotIn("<strong>851</strong>", atlantic)
+        self.assertNotIn("<strong>604</strong>", atlantic)
+
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")
         with self.assertRaises(ValueError): metadata(self.root)

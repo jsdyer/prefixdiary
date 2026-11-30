@@ -3,7 +3,7 @@
 [Open Prefix Diary](https://coolcode.ca/prefixdiary/) to search geographic Canadian NPA–NXX codes and see how their published assignments change over time. Choose 604 or 902, an exchange, a carrier or a status. Select a prefix to inspect its OCN, source assignment date, remarks and observed changes.
 
 <!-- coolcode:guide -->
-Paste a Canadian number to check its prefix and any published thousands-block assignment. Browse Halifax and Vancouver exchanges or compare dated Canadian IP registrations.
+Paste a Canadian number to check its prefix and any published thousands-block assignment. Browse Halifax and Vancouver exchanges, trace when Canadian area codes split or overlapped, or compare dated Canadian IP registrations.
 <!-- /coolcode:guide -->
 
 Paste a formatted phone number, including +1, for a local prefix and thousands-block lookup. [Halifax](https://coolcode.ca/prefixdiary/halifax-phone-prefixes/) and [Vancouver](https://coolcode.ca/prefixdiary/vancouver-phone-prefixes/) open the directory filtered across area codes. CNA records describe assignments. Number portability and spoofing limit what they tell you about a caller.
@@ -16,6 +16,10 @@ Search 902 and Halifax for telephone assignments. In Canadian IP registrations, 
 The first complete national snapshot is the baseline. Later imports compare all eight published attributes by prefix and record both the earlier and later edition dates. A difference happened between two observations. The source assignment date is a separate field. An old assignment can first appear on the day monitoring begins. Same-date corrections can also appear. The diary shows the latest 60 changes matching your filters, with up to 20 more recent changes for a selected prefix. The CSV download includes all current matches. Saved prefixes are stored in this browser.
 
 A prefix identifies a numbering resource. Number portability and the size of exchange areas mean that this data cannot establish a subscriber’s address or current carrier. Special, available and protected codes can lack an exchange or company. Company and pooling information is shown as supplied.
+
+## Canadian area code history
+
+[Search the historical timeline](https://coolcode.ca/prefixdiary/area-code-history/) or open the British Columbia and Atlantic Canada editions. Each row links to its page in the [CNA geographic area code history](https://cnac.ca/npa_codes/NPA_History.pdf). The saved CSV contains geographic introductions and boundary extensions from pages 1–8 of the 29 May 2026 edition. Dates retain the source precision. Future plans and dialling-format changes are excluded. The three views build offline from the same reviewed file. To update it, compare the numbered pages in a newly dated edition, amend `web/area-code-history/events.csv`, and run the tests and build.
 
 ## Canadian IP registrations
 

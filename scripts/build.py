@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build a browser tool using Python's standard library; no network required."""
 from html import escape
+from area_history import render_area_history
 from search_pages import render_pages, PAGES
 import json
 from pathlib import Path
@@ -63,6 +64,7 @@ def build(root=ROOT):
             raise ValueError("Unresolved template placeholder in web/index.html")
         index.write_text(page, encoding="utf-8")
         render_pages(stage, tool, PAGES)
+        render_area_history(stage)
         (stage / ".nojekyll").touch()
         if output.exists():
             shutil.rmtree(output)

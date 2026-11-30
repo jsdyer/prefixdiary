@@ -1,0 +1,59 @@
+date,code,region,change,related,detail,page
+1947,416,ON,Original,,,1
+1947,613,ON,Original,,,1
+1947,418,QC,Original,,,1
+1947,514,QC,Original,,,1
+1947,902,NB NS PE NL,Original,,Atlantic Canada shared this code.,1
+1947,204,MB,Original,,,1
+1947,306,SK,Original,,,1
+1947,403,AB,Original,,,1
+1947,604,BC,Original,,One area code served the province.,1
+1953,519,ON,Split,416 613,,1
+1955,506,NB NL,Split,902,Nova Scotia and Prince Edward Island kept 902.,1
+1957,705,ON,Split,519 613,,1
+1957,819,QC,Split,418 514,,1
+1960,403,AB YT NT,Boundary extension,,Extended north to Yukon and parts of the Northwest Territories.,1
+1962,709,NL,Split,506,New Brunswick retained 506.,2
+1962,807,ON,Split,705,The 416/705 boundary also moved around Peterborough.,2
+1975,819,QC NT,Boundary extension,,Reached additional Québec and Northwest Territories service areas.,2
+1993,905,ON,Split,416,Toronto kept 416 and the surrounding area moved to 905.,2
+1996-10,250,BC,Split,604,Vancouver Island and most of the mainland moved to 250.,3
+1997-10,867,YT NT NU,Split,403 819,Serves the three present-day territories. Nunavut became a territory in 1999.,3
+1998-06,450,QC,Split,514,Montréal Island retained 514.,3
+1999-01,780,AB,Split,403,Northern Alberta moved to 780.,3
+2001-03,647,ON,Overlay,416,Toronto received Canada's first overlay.,4
+2001-06,289,ON,Overlay,905,Introduced in the area surrounding Toronto.,4
+2001-11,778,BC,Overlay,604,Initially limited to Greater Vancouver plus Abbotsford and Mission.,4
+2006-10,226,ON,Overlay,519,,4
+2006-11,438,QC,Overlay,514,,5
+2007-07,778,BC,Boundary extension,250 604,The existing 778 overlay expanded across the province.,5
+2008-09,581,QC,Overlay,418,,5
+2008-09,587,AB,Overlay,403 780,,5
+2010-05,343,ON,Overlay,613,,6
+2010-08,579,QC,Overlay,450,,6
+2011-03,249,ON,Overlay,705,,6
+2012-09,873,QC,Overlay,819,,6
+2012-11,431,MB,Overlay,204,,6
+2013-03,365,ON,Overlay,289 905,,6
+2013-03,437,ON,Overlay,416 647,,6
+2013-05,639,SK,Overlay,306,,6
+2013-06,236,BC,Overlay,250 604 778,,6
+2014-11,782,NS PE,Overlay,902,Nova Scotia and Prince Edward Island share both codes.,7
+2016-04,825,AB,Overlay,403 587 780,,7
+2016-06,548,ON,Overlay,226 519,,7
+2018-11,367,QC,Overlay,418 581,,7
+2019-05,672,BC,Overlay,236 250 604 778,,7
+2021-10,474,SK,Overlay,306 639,,7
+2021-10,742,ON,Overlay,289 365 905,,7
+2022-03,753,ON,Overlay,343 613,,7
+2022-04,368,AB,Overlay,403 587 780 825,,7
+2022-06,683,ON,Overlay,249 705,,7
+2022-10,263,QC,Overlay,438 514,,7
+2022-10,354,QC,Overlay,450 579,,8
+2022-10,468,QC,Overlay,819 873,,8
+2022-10,584,MB,Overlay,204 431,,8
+2023-04,428,NB,Overlay,506,,8
+2023-06,382,ON,Overlay,226 519 548,,8
+2024-02,879,NL,Overlay,709,,8
+2025-04,942,ON,Overlay,416 437 647,,8
+2025-05,257,BC,Overlay,236 250 604 672 778,,8
