@@ -17,6 +17,8 @@ The first complete national snapshot is the baseline. Later imports compare all 
 
 A prefix identifies a numbering resource. Number portability and the size of exchange areas mean that this data cannot establish a subscriber’s address or current carrier. Special, available and protected codes can lack an exchange or company. Company and pooling information is shown as supplied.
 
+For a thousands-block lookup, the result includes any CNA remarks, including the publisher’s “TBP Testing” label on test records.
+
 ## Canadian area code history
 
 [Search the historical timeline](https://coolcode.ca/prefixdiary/area-code-history/) or open the British Columbia and Atlantic Canada editions. Each row links to its page in the [CNA geographic area code history](https://cnac.ca/npa_codes/NPA_History.pdf). The saved CSV contains geographic introductions and boundary extensions from pages 1–8 of the 29 May 2026 edition. Dates retain the source precision. Future plans and dialling-format changes are excluded. The three views build offline from the same reviewed file. To update it, compare the numbered pages in a newly dated edition, amend `web/area-code-history/events.csv`, and run the tests and build.

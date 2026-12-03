@@ -12,25 +12,34 @@ SOURCE = 'https://cnac.ca/data/COBlockStatus_ALL.zip'
 DEFAULT = Path(__file__).resolve().parents[1] / 'web/blocks.json'
 
 
+def edition_date(cells, field_count):
+    # CNA's standalone date row can have one extra empty column before the date.
+    if len(cells) not in (field_count, field_count + 1) or any(cells[:-1]):
+        raise ValueError('Invalid CNA edition date row')
+    return date.fromisoformat(cells[-1]).isoformat()
+
+
 def parse_blocks(payload):
     with ZipFile(io.BytesIO(payload)) as archive:
         member = archive.getinfo('COBlockStatus_ALL.csv')
         if member.file_size > 25_000_000:
             raise ValueError('Unexpectedly large CNA block edition')
         text = archive.read(member).decode('cp1252')
-    reader = csv.DictReader(io.StringIO(text))
+    reader = csv.reader(io.StringIO(text))
+    headings = next(reader, [])
     fields = {'NPA', 'NXX', 'X', 'Status', 'Block Holder', 'Code Holder', 'Remarks', 'Assigned Date'}
-    if not fields.issubset(reader.fieldnames or []):
+    if not fields.issubset(headings) or len(set(headings)) != len(headings):
         raise ValueError('Unexpected block column layout')
-    edition = date.fromisoformat(next(reader)['Remarks']).isoformat()
+    edition = edition_date(next(reader, []), len(headings))
     rows = {}
-    for row in reader:
+    for values in reader:
+        row = dict(zip(headings, values, strict=True))
         key = '-'.join(row[field] for field in ('NPA','NXX','X'))
         if not re.fullmatch(r'[2-9][0-9]{2}-[2-9][0-9]{2}-[0-9]', key) or key in rows:
             raise ValueError('Invalid block key')
         if not row['Status'].strip():
             raise ValueError('Missing block status')
-        rows[key] = [row['Status'], row['Block Holder'], row['Code Holder'], row['Assigned Date']]
+        rows[key] = [row['Status'], row['Block Holder'], row['Code Holder'], row['Assigned Date'], row['Remarks']]
     if not rows:
         raise ValueError('Empty block edition')
     return {'edition': edition, 'rows': rows}

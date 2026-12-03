@@ -1,5 +1,5 @@
 """Record changes between complete Canadian Numbering Administrator editions."""
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
 import csv
 import gzip
 import io
@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 from urllib.request import Request, urlopen
 import zipfile
+from refresh_blocks import edition_date, refresh_blocks
 
 ROOT = Path(__file__).resolve().parents[1] / 'web'
 SOURCE = 'https://cnac.ca/data/COCodeStatus_ALL.zip'
@@ -20,7 +21,7 @@ def parse(payload):
     reader = csv.reader(io.StringIO(source))
     if next(reader) != FIELDS:
         raise ValueError('Unexpected CNA column headings')
-    edition = date.fromisoformat(next(reader)[-1]).isoformat()
+    edition = edition_date(next(reader, []), len(FIELDS))
     rows = {}
     for npa, code, *attributes in reader:
         if not re.fullmatch('[2-9][0-9]{2}', npa) or not re.fullmatch('[2-9][0-9]{2}', code) or len(attributes) != 8:
@@ -62,7 +63,6 @@ def update(payload, path=ROOT):
 
 
 if __name__=='__main__':
-    from refresh_blocks import refresh_blocks
     refresh_blocks()
     req=Request(SOURCE,headers={'User-Agent':'CoolCode Prefix Diary (+https://coolcode.ca/prefixdiary/)'})
     with urlopen(req,timeout=50) as response:

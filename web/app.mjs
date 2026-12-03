@@ -58,9 +58,10 @@ function showBlock() {
     note.textContent = "No separate thousands-block entry for " + number.block + " in the " + blocks.edition + " CNA edition. See the prefix assignment below.";
     return;
   }
-  const [status, holder, codeHolder, assigned] = details;
+  const [status, holder, codeHolder, assigned, remarks] = details;
   note.textContent = [number.block + "xxx", blockStatus[status] || status, holder ? "Block holder: " + holder : "No separate block holder listed",
-    codeHolder && "Prefix holder: " + codeHolder, assigned && "Assigned " + assigned, "CNA edition " + blocks.edition].filter(Boolean).join(" · ");
+    codeHolder && "Prefix holder: " + codeHolder, assigned && "Assigned " + assigned,
+    remarks && "CNA remarks: " + remarks, "CNA edition " + blocks.edition].filter(Boolean).join(" · ");
 }
 function filter(){ el("example").hidden = Boolean(el("query").value || el("area").value || el("status").value || el("saved").checked);page=0;matches=selectRows(all,el("area").value,el("status").value,el("query").value,el("saved").checked?saved:null);el("record").hidden=true;display();history();showBlock(); }
 try {
