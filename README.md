@@ -46,3 +46,11 @@ Public GitHub repositories can have scheduled workflows disabled after 60 days o
 
 This is an interim mitigation, not a scheduling guarantee: GitHub does not document active-workflow renewal as a permanent exemption, and scheduled runs can be delayed or dropped. A scheduler on our own Linux server is the planned independent trigger. The guard does not collect data, create dummy commits, or change source/check timestamps; successful collection and published data freshness still need monitoring.
 <!-- /schedule-reliability -->
+
+### Navigation on subpages
+
+Keep the CoolCode tool home link and search on independently opened records
+and guides. Pages without the shared layout use `/assets/tool-finder.js` alone,
+which adds no visit counter. After editing a template, run
+`python3 scripts/build.py` and publish through the existing main branch
+workflow. Check a nested page on CoolCode after deployment.

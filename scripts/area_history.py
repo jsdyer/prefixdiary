@@ -46,7 +46,7 @@ def render_area_history(stage):
         page = f"""<!doctype html><html lang="en-CA"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} · Prefix Diary</title>
 <meta name="description" content="{escape(intro)}"><link rel="canonical" href="https://coolcode.ca/prefixdiary/area-code-history/{slug + '/' if slug else ''}">
-<link rel="stylesheet" href="{root}style.css"><script defer src="{level}filter.js"></script></head><body>
+<link rel="stylesheet" href="{root}style.css"><script defer src="{level}filter.js"></script><script defer src="/assets/tool-finder.js" referrerpolicy="no-referrer"></script></head><body>
 <a class="skip" href="#main">Skip to content</a><header><a href="{root}">Prefix Diary</a><a href="https://coolcode.ca/">CoolCode.ca</a></header>
 <main id="main"><div class="hero"><small>Prefix Diary</small><h1>{title}</h1><p>{intro}</p></div>
 <section class="panel"><h2>Area codes through time</h2>
