@@ -27,7 +27,7 @@ def render_pages(stage, tool, pages):
             page = page.replace("<body", "<body" + attrs, 1)
         if defaults.get("query"):
             records = json.loads(gzip.decompress((stage / "records.json.gz").read_bytes()))
-            matching = [(key, row) for key, row in sorted(records["rows"].items()) if defaults["query"].lower() in " ".join([key, *row]).lower()]
+            matching = [(key, row) for key, row in sorted(records["rows"].items()) if row[2].casefold() == defaults["query"].casefold()]
             preview = "".join("<tr>" + "".join("<td>" + escape(value or "—") + "</td>" for value in (key, row[2], row[3], row[4], row[0])) + "</tr>" for key, row in matching[:12])
             page = page.replace('id="query" type="search"', 'id="query" value="' + escape(defaults["query"]) + '" type="search"')
             page = page.replace('<tbody id="rows"></tbody>', '<tbody id="rows">' + preview + "</tbody>")

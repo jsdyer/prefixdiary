@@ -6,7 +6,7 @@
 Paste a Canadian number to check its prefix and any published thousands-block assignment. Browse Halifax and Vancouver exchanges, trace when Canadian area codes split or overlapped, or compare dated Canadian IP registrations.
 <!-- /coolcode:guide -->
 
-Paste a formatted phone number, including +1, for a local prefix and thousands-block lookup. [Halifax](https://coolcode.ca/prefixdiary/halifax-phone-prefixes/) and [Vancouver](https://coolcode.ca/prefixdiary/vancouver-phone-prefixes/) open the directory filtered across area codes. CNA records describe assignments. Number portability and spoofing limit what they tell you about a caller.
+Paste a formatted phone number, including +1, for a local prefix and thousands-block lookup. [Halifax](https://coolcode.ca/prefixdiary/halifax-phone-prefixes/) and [Vancouver](https://coolcode.ca/prefixdiary/vancouver-phone-prefixes/) open the directory filtered by the exact exchange across area codes. Try Montréal or Halifax, NS. Partial matches can be added with a checkbox. That broader search includes North and West Vancouver for Vancouver, or St-Ferdinand-D’Halifax in Québec for Halifax. The table, CSV and assignment diary use the same search scope. Area codes and saved filters can narrow it further. CNA records describe assignments. Number portability and spoofing limit what they tell you about a caller.
 
 Search 902 and Halifax for telephone assignments. In Canadian IP registrations, compare UBC’s IPv4 block or BCNET’s IPv6 block in the 2016, 2020 and latest ARIN editions, then open its observed routing history.
 

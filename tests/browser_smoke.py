@@ -3,6 +3,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import shutil
+import os
 import tempfile
 import threading
 from playwright.sync_api import sync_playwright
@@ -24,12 +25,20 @@ def main():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch()
+                browser = p.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH") or None)
                 page = browser.new_page(viewport={"width": 1280, "height": 1000})
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/halifax-phone-prefixes/")
                 page.wait_for_function("document.getElementById('query').value === 'Halifax'")
+                page.wait_for_function("document.querySelector('#summary').textContent.includes('matches')")
+                assert "QC" not in page.locator("#rows").inner_text()
+                assert "Halifax" in page.locator("#rows").inner_text()
+                page.locator("#broad").check()
+                assert "St-Ferdinand" in page.locator("#rows").inner_text()
+                page.locator("#query").fill("Montréal")
+                assert not page.locator("#broad").is_checked()
+                assert "Montreal" in page.locator("#rows").inner_text()
                 page.locator("#query").fill("+1 (942) 945-4123")
                 page.wait_for_function("document.getElementById('block').textContent.includes('942-945-4xxx')")
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")

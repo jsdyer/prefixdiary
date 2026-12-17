@@ -1,5 +1,5 @@
 import {byId as el, element, option, loadData, csvDownload} from "./shared.mjs";
-import {fields,selectRows,changedFields,phoneParts} from "./model.mjs";
+import {fields,selectRows,changedFields,phoneParts,searchScope} from "./model.mjs?v=exchange";
 const pageSize=35;
 let all=[], matches=[], page=0, dataset, currentKey;
 let saved=new Set();
@@ -36,9 +36,9 @@ function display() {
   el("prev").disabled=page===0;el("next").disabled=(page+1)*pageSize>=matches.length;
   el("download").disabled=!matches.length;
 }
-function history(){
+function history(scope){
   const keys=new Set(matches.map(r=>r[0]));
-  const changes=dataset.changes.filter(c=>keys.has(c[2]) || (!c[4] && selectRows([[c[2],c[3]]],el("area").value,el("status").value,el("query").value,el("saved").checked?saved:null).length));
+  const changes=dataset.changes.filter(c=>keys.has(c[2]) || (!c[4] && selectRows([[c[2],c[3]]],el("area").value,el("status").value,el("query").value,el("saved").checked?saved:null,scope).length));
   el("history-note").textContent="Baseline "+dataset.first+" · "+changes.length+" matching changes observed through "+dataset.latest+". Assignment dates above come from the publisher. Changes are dated by the editions in which they appeared.";
   el("history").replaceChildren(...changes.slice(-60).reverse().map(([earlier,later,key,before,after])=>element("p",key+" · "+earlier+" → "+later+" · "+changedFields(before,after))));
 }
@@ -63,14 +63,26 @@ function showBlock() {
     codeHolder && "Prefix holder: " + codeHolder, assigned && "Assigned " + assigned,
     remarks && "CNA remarks: " + remarks, "CNA edition " + blocks.edition].filter(Boolean).join(" · ");
 }
-function filter(){ el("example").hidden = Boolean(el("query").value || el("area").value || el("status").value || el("saved").checked);page=0;matches=selectRows(all,el("area").value,el("status").value,el("query").value,el("saved").checked?saved:null);el("record").hidden=true;display();history();showBlock(); }
+function filter(){
+  const value = el("query").value;
+  el("example").hidden = Boolean(value || el("area").value || el("status").value || el("saved").checked);
+  const scope = searchScope(all,value);
+  el("more-exchanges").hidden = !scope.exact;
+  if (el("broad").checked) scope.exact=false;
+  page=0;
+  matches=selectRows(all,el("area").value,el("status").value,value,el("saved").checked?saved:null,scope);
+  el("record").hidden=true;
+  display();
+  history(scope);
+  showBlock();
+}
 try {
   const [status,records]=await loadData();dataset=records;all=Object.entries(records.rows).sort(([a],[b])=>a.localeCompare(b));
   for(const n of [...new Set(all.map(([key])=>key.slice(0,3)))]) el("area").add(option(n));
   for(const name of [...new Set(all.map(([,d])=>d[0]))].sort()) el("status").add(option(name));
   el("edition").textContent=status.count.toLocaleString()+" prefixes · "+status.areas+" area codes · CNA edition "+status.latest+" · retrieved "+status.retrieved;
-  for(const id of ["area","status","saved"]) el(id).onchange=filter;
-  el("query").oninput=filter;
+  for(const id of ["area","status","saved","broad"]) el(id).onchange=filter;
+  el("query").oninput=()=>{el("broad").checked=false;filter();};
   el("prev").onclick=()=>{page--;display()};el("next").onclick=()=>{page++;display()};
   el("download").onclick=()=>csvDownload("prefixdiary-"+dataset.latest+".csv",[["Prefix",...fields],...matches.map(([key,d])=>[key,...d])]);
   if (!el("query").value) el("query").value = document.body.dataset.query || "";

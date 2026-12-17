@@ -9,11 +9,36 @@ export function phoneParts(value) {
   return {prefix, block: digits.length > 6 ? prefix + "-" + digits[6] : null};
 }
 
-export function selectRows(rows,area,status,query,saved) {
-  const needle = phoneParts(query)?.prefix || query.trim().toLowerCase();
-  return rows.filter(([key,fields])=>
-    (!area || key.startsWith(area+"-")) && (!status || fields[0]===status) &&
-    (!saved || saved.has(key)) && (!needle || [key,...fields].join(" ").toLowerCase().includes(needle)));
+// Match published exchange names first. A substring like Halifax in
+// St-Ferdinand-D'Halifax belongs to a different exchange and province.
+const fold = text => text.normalize('NFKD').replace(/\p{M}/gu,'')
+  .toLowerCase().replace(/[’‘]/g,"'").replace(/[.,]/g,' ').trim().replace(/\s+/g,' ');
+const cities = new WeakMap();
+function exchange(attrs) {
+  if (!cities.has(attrs)) {
+    const name=fold(attrs[2]||'');
+    cities.set(attrs, [name, (name+' '+(attrs[3]||'').toLowerCase()).trim()]);
+  }
+  return cities.get(attrs);
+}
+
+export function searchScope(rows, query) {
+  const prefix = phoneParts(query)?.prefix;
+  if (prefix) return {prefix};
+  const term = fold(query);
+  const exact = Boolean(term && rows.some(([,attrs])=>attrs[2] && exchange(attrs).includes(term)));
+  return {term, exact};
+}
+
+export function selectRows(rows,area,status,query,saved,scope=searchScope(rows,query)) {
+  const plain=query.trim().toLowerCase();
+  return rows.filter(([key,attrs])=>{
+    if ((area && !key.startsWith(area+"-")) || (status && attrs[0]!==status) || (saved && !saved.has(key))) return false;
+    if (scope.prefix) return key===scope.prefix;
+    if (scope.exact) return Boolean(attrs[2] && exchange(attrs).includes(scope.term));
+    return !plain || (scope.term && exchange(attrs)[1].includes(scope.term)) ||
+      [key,...attrs].join(" ").toLowerCase().includes(plain);
+  });
 }
 export function changedFields(before,after) {
   if (!before) return "First listed · "+after[0];

@@ -1,3 +1,4 @@
+import gzip
 import json
 from pathlib import Path
 import shutil
@@ -33,6 +34,16 @@ class BuildTests(unittest.TestCase):
         self.assertIn('href="./style.css"', page)
         self.assertFalse((self.root / "dist/private.txt").exists())
         self.assertTrue((self.root / "dist/.nojekyll").exists())
+
+    def test_city_landing_counts_exclude_other_exchanges(self):
+        build(self.root)
+        rows = json.loads(gzip.decompress((self.root / "web/records.json.gz").read_bytes()))["rows"]
+        for exchange in ("Halifax", "Vancouver"):
+            page = (self.root / f"dist/{exchange.lower()}-phone-prefixes/index.html").read_text()
+            expected = sum(fields[2] == exchange for fields in rows.values())
+            self.assertGreater(expected, 0)
+            self.assertIn(f">{expected} matching prefixes in the ", page)
+            self.assertNotIn("St-Ferdinand", page)
 
     def test_historical_pages_keep_the_two_778_events_and_exclude_proposals(self):
         build(self.root)

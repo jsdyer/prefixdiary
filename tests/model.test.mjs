@@ -15,3 +15,18 @@ test('ported-number lookup keeps only publicly assigned prefix and thousands blo
   assert.deepEqual(phoneParts('902-200'), {prefix:'902-200',block:null});
   assert.equal(phoneParts('Halifax'),null);
 });
+
+import {searchScope} from '../web/model.mjs';
+test('city matches stay distinct from similarly named exchanges, carriers and remarks',()=>{
+ const foreign=["418-428",["In Service","N","St-Ferdinand-D'Halifax","QC","","","",""]];
+ const carrier=["902-201",["In Service","N","Dartmouth","NS","Halifax Example","","","902-200"]];
+ const town=["514-210",["In Service","N","Montreal","QC","","","",""]];
+ const rows=[foreign,carrier,d[0],town];
+ for(const term of ["Halifax","Halifax, NS"]) assert.deepEqual(selectRows(rows,"","",term,null),[d[0]]);
+ assert.deepEqual(selectRows(rows,"418","","Halifax",null),[]);
+ assert.deepEqual(selectRows(rows,"","","Halifax",null,{term:'halifax',exact:false}),rows.slice(0,3));
+ assert.deepEqual(selectRows(rows,"","","Montréal",null),[town]);
+ assert.deepEqual(selectRows(rows,"","","902-200",null),[d[0]]);
+ // Applying the same scope to a removed row must not broaden the historical match.
+ assert.deepEqual(selectRows([foreign],"","","Halifax",null,searchScope(rows,'Halifax')),[]);
+});
