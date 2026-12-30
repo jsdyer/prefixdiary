@@ -53,6 +53,13 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(bc.count("<strong>778</strong>"), 2)
         self.assertIn("November 2001", bc)
         self.assertIn("July 2007", bc)
+        for path in (base / "index.html", base / "atlantic-canada/index.html"):
+            page = path.read_text()
+            self.assertIn("Was Newfoundland in 902 in 1947?", page)
+            self.assertIn("1955 split to 506", page)
+            self.assertIn("first local use of 902 remain unverified", page)
+        self.assertNotIn('id="newfoundland"', bc)
+        self.assertIn("first local use of 902 remain unverified", (base / "events.csv").read_text())
         self.assertIn("February 2024", atlantic)
         self.assertNotIn("<strong>851</strong>", atlantic)
         self.assertNotIn("<strong>604</strong>", atlantic)

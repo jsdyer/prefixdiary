@@ -29,6 +29,13 @@ def main():
                 page = browser.new_page(viewport={"width": 1280, "height": 1000})
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
+                for width in (375, 1280):
+                    page.set_viewport_size({"width": width, "height": 900})
+                    page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/area-code-history/atlantic-canada/")
+                    assert page.locator("#newfoundland").is_visible()
+                    page.locator("#filter").fill("902 Newfoundland")
+                    assert page.locator("tbody tr:visible").count() == 2
+                    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/halifax-phone-prefixes/")
                 page.wait_for_function("document.getElementById('query').value === 'Halifax'")
                 page.wait_for_function("document.querySelector('#summary').textContent.includes('matches')")

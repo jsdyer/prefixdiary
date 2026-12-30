@@ -17,7 +17,7 @@ VIEWS = [
     ("british-columbia", "British Columbia area code history", {"BC"},
      "604 once served the whole province. Trace the 250 split in 1996, the expansion of 778 in 2007 and the arrival of 257 in 2025."),
     ("atlantic-canada", "Atlantic Canada area code history", {"NB", "NL", "NS", "PE"},
-     "902 once covered Atlantic Canada. Trace the splits that introduced 506 and 709, then the overlays that brought 782, 428 and 879."),
+     "Follow the 1955 split from 902 to 506, the arrival of 709 in 1962 and three later overlays."),
 ]
 
 
@@ -43,6 +43,13 @@ def render_area_history(stage):
         nav = " · ".join(
             f'<a href="{level or "./"}{other + "/" if other else ""}">{label}</a>'
             for other, label, _, _ in VIEWS if other != slug)
+        note = ""
+        if "NL" in regions:
+            note = (f'<p id="newfoundland"><strong>Was Newfoundland in 902 in 1947?</strong> '
+                    f'The <a href="{SOURCE}#page=1">CNA’s retrospective list</a> places Newfoundland and Labrador '
+                    'in the 1947 row. It explicitly includes them in the 1955 split to 506. '
+                    'Without an original plan or a dated service notice, we cannot tell when the territory '
+                    'first joined 902 or when customers could dial it themselves.</p>')
         page = f"""<!doctype html><html lang="en-CA"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} · Prefix Diary</title>
 <meta name="description" content="{escape(intro)}"><link rel="canonical" href="https://coolcode.ca/prefixdiary/area-code-history/{slug + '/' if slug else ''}">
@@ -51,10 +58,11 @@ def render_area_history(stage):
 <main id="main"><div class="hero"><small>Prefix Diary</small><h1>{title}</h1><p>{intro}</p></div>
 <section class="panel"><h2>Area codes through time</h2>
 <p>A split assigns a new code to part of an existing area. An overlay adds a code across territory that already has one. A boundary extension widens an existing code’s reach.</p>
+{note}
 <nav aria-label="Other timelines">{nav}</nav>
 <div id="filter-tools" class="controls" hidden><label class="search">Find a code, place or change<input type="search" id="filter" placeholder="Try 902, Ontario, or overlay" autocomplete="off"></label></div>
 <p id="count" class="summary" role="status">{len(selected)} events in this timeline.</p>
-<div class="scroller" role="region" aria-label="Area code events" tabindex="0"><table><thead><tr><th>Introduced or changed</th><th>Area code</th><th>Region</th><th>Change</th><th>Related codes</th><th>Local detail</th><th>Source</th></tr></thead>
+<div class="scroller" role="region" aria-label="Area code events" tabindex="0"><table><thead><tr><th>Introduced or changed</th><th>Area code</th><th>Region in CNA history</th><th>Change</th><th>Related codes</th><th>Local detail</th><th>Source</th></tr></thead>
 <tbody>{''.join(format_event(row) for row in selected)}</tbody></table></div></section>
 <section class="panel"><h2>Reading the dates</h2><p>The Canadian Numbering Administrator’s {EDITION} edition lists some early events by year alone. This timeline includes historical code assignments and boundary changes from that edition. Proposed relief and changes to dialling rules fall outside its scope.</p>
 <p><a href="{SOURCE}">Open the source chronology (PDF)</a> · <a href="{level}events.csv" download>Download the national timeline (CSV)</a></p>
