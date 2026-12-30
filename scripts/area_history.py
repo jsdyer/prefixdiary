@@ -48,8 +48,13 @@ def render_area_history(stage):
             note = (f'<p id="newfoundland"><strong>Was Newfoundland in 902 in 1947?</strong> '
                     f'The <a href="{SOURCE}#page=1">CNA’s retrospective list</a> places Newfoundland and Labrador '
                     'in the 1947 row. It explicitly includes them in the 1955 split to 506. '
-                    'Without an original plan or a dated service notice, we cannot tell when the territory '
-                    'first joined 902 or when customers could dial it themselves.</p>')
+                    'The <a href="https://doc.telephonecollectors.info/dm/47_48_BTM_win_p180_Nationwide_Operator_Toll_Dialing.pdf#page=9">'
+                    'winter 1947–48 Bell map (p. 188)</a> shows 902, but the map ends before the island of Newfoundland. '
+                    'The original extent of 902 remains uncertain.</p>'
+                    '<p><strong>Who dialled the code?</strong> The '
+                    '<a href="https://dai.mun.ca/PDFs/cns_tools/EasternNewfoundlandTelephoneDirectory1965.pdf#page=4">'
+                    '1965 Eastern Newfoundland directory (PDF, image 4)</a> tells callers to give the area code '
+                    'to the operator for calls to the mainland. A code on a map cannot date the start of customer dialling.</p>')
         page = f"""<!doctype html><html lang="en-CA"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} · Prefix Diary</title>
 <meta name="description" content="{escape(intro)}"><link rel="canonical" href="https://coolcode.ca/prefixdiary/area-code-history/{slug + '/' if slug else ''}">
